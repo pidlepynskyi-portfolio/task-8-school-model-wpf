@@ -1,0 +1,85 @@
+﻿<Window x:Class="WpfFox.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:vm="clr-namespace:SchoolApp.ViewModel"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:utils="clr-namespace:SchoolApp.Utilites.Enums"
+        mc:Ignorable="d"
+        Title="School" Height="450" Width="800"        
+        WindowStartupLocation="CenterScreen"
+        x:Name="wMainWindow">
+
+    <Window.Resources>
+        <ObjectDataProvider x:Key="dataFromEnum" MethodName="GetValues"
+                            ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="utils:ViewEnum" />
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Menu x:Name="mMainMenu" Height="25" VerticalAlignment="Top">
+            <MenuItem Header="File" 
+                      IsEnabled="{Binding Path=IsEnabledItemMenuGroup}">
+                <MenuItem Header="Export selected group"
+                          Command="{Binding ExportStudentsCommand}" />
+                <MenuItem Header="Import selected group"
+                          Command="{Binding ImportStudentsCommand}" />
+                <MenuItem Header="Report DOCX"
+                          Command="{Binding ReportDocxCommand}" />
+                <MenuItem Header="Report PDF"
+                          Command="{Binding ReportPDFCommand}" />
+            </MenuItem>
+            <MenuItem Header="View">
+                <MenuItem Header="List"
+                          Command="{Binding SelectListViewCommand}"/>
+                <MenuItem Header="Tree" 
+                          Command="{Binding SelectTreeViewCommand}"/>
+            </MenuItem>
+        </Menu>
+
+        <Grid x:Name="MainPanelOperations"
+              Grid.Row="1" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <WrapPanel VerticalAlignment="Center">
+                <WrapPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="Margin" Value="5 0" />
+                        <Setter Property="Padding" Value="5 5" />
+                        <Setter Property="Width" Value="60" />
+                    </Style>
+                </WrapPanel.Resources>
+                <Button x:Name="btCreateItem"
+                        Content="Create"
+                        Command="{Binding CurrentView.AddItemCommand}" />
+            </WrapPanel>
+        </Grid>
+
+        <Grid Grid.Row="2">
+
+            <ContentControl x:Name="Pages"
+                            Content="{Binding CurrentView}" />
+
+        </Grid>
+
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2"></StackPanel>
+    </Grid>
+</Window>
